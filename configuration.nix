@@ -11,7 +11,7 @@ in
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
-      ./modules/wifi_recon.nix
+      ./modules/wireguard-vpn
     ];
 
   nix.settings.use-xdg-base-directories = true;
@@ -35,7 +35,9 @@ in
   networking.hostName = "iron"; # Define your hostname.
   # Pick only one of the below networking options.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
-  networking.networkmanager.enable = true;  # Easiest to use and most distros use this by default.
+  # networking.networkmanager.enable = true;  # Easiest to use and most distros use this by default.
+  networking.dhcpcd.enable = false;
+  networking.resolvconf.enable = false;
 
   # Set your time zone.
   time.timeZone = "Australia/Sydney";
@@ -94,8 +96,6 @@ in
     pulse.enable = true;
   };
 
-  services.resolved.enable = true;
-
   services.flatpak.enable = true;
 
   hardware.bluetooth.enable = true;
@@ -121,7 +121,6 @@ in
     git
     seahorse
     wireguard-tools
-    mypkgs.nmwgrefresh
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
